@@ -4,18 +4,18 @@ import { lyraReplyOnce } from "@/lib/lyraChat";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { history = [], message } = body as {
-      history?: { role: "user" | "assistant"; content: string }[];
-      message: string;
-    };
+    const { history = [], message, perspective } = body;
 
-    const reply = await lyraReplyOnce(history, message);
+    if (!message) {
+      return NextResponse.json({ error: "No message provided" }, { status: 400 });
+    }
 
+    const reply = await lyraReplyOnce(history, message, perspective);
     return NextResponse.json({ reply });
   } catch (error) {
     console.error("LYRA error:", error);
     return NextResponse.json(
-      { error: String((error as any)?.message ?? error) },
+      { error: "Internal server error", details: error instanceof Error ? error.message : "Unknown error" },
       { status: 500 }
     );
   }
