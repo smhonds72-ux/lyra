@@ -1,0 +1,3 @@
+[snippet]
+input_glob = "Hackathon/lyra/lyra/**/*.tsx"
+output_dir = "Documents/snippets"
